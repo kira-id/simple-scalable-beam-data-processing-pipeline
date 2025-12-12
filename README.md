@@ -1,40 +1,112 @@
-gsutil cp output.csv gs://tr-aisha/product-recommendation/aldi/output.csv
+# Simple Scalable Beam Data Processing Pipeline                                 
+                                                                                
+A production-ready Apache Beam pipeline for processing text data at scale,      
+optimized for Cloud Dataflow. This repository provides a complete solution for  
+generating sentence embeddings from CSV data and storing them in MongoDB and    
+Qdrant vector databases.                                                        
+                                                                                
+## Why This Repository                                                          
+                                                                                
+This repository solves the common challenge of processing large text datasets   
+efficiently. It provides:                                                       
+- A scalable pipeline that can handle millions of text records                  
+- Integration with modern vector databases (Qdrant) and document stores         
+(MongoDB)                                                                       
+- Optimized batch processing for cost-effective cloud execution                 
+- State management for fault tolerance and resumability                         
+                                                                                
+## Background                                                                   
+                                                                                
+Many machine learning applications require processing text data into embeddings 
+for similarity search, classification, or recommendation systems. This pipeline 
+addresses the need for:                                                         
+- Processing CSV data containing text fields                                    
+- Generating embeddings using OpenAI APIs                                       
+- Storing results in production-ready databases                                 
+- Running efficiently on Google Cloud Dataflow                                  
+                                                                                
+## Use Cases                                                                    
+                                                                                
+This pipeline is ideal for:                                                     
+- Product recommendation systems using text descriptions                        
+- Document similarity search applications                                       
+- Large-scale text classification preprocessing                                 
+- Any application requiring vector embeddings from text data                    
+                                                                                
+## Quick Start                                                                  
+                                                                                
+```bash                                                                         
+# Install dependencies                                                          
+                                                                                
+# Run locally with DirectRunner                                                 
+                                                                                
 
-gcloud auth application-default login
 
-# Processing text data at scale with Apache Beam and Cloud Dataflow
+Detailed Installation and Usage                                                 
 
-Presents an optimized [Apache Beam](https://beam.apache.org/) pipeline for generating sentence embeddings (runnable on [Cloud Dataflow](https://cloud.google.com/dataflow)). This repository 
-accompanies our blog post: [Improving Dataflow Pipelines for Text Data Processing](https://www.carted.com/blog/improving-dataflow-pipelines-for-text-data-processing/).
+Prerequisites                                                                   
 
-We assume that you already have a billing enabled [Google Cloud Platform (GCP)](https://cloud.google.com/) project in case
-you wanted to run the pipeline on Cloud Dataflow.
+ • Python 3.8+                                                                  
+ • Google Cloud SDK installed and authenticated                                 
+ • Google Cloud Storage bucket                                                  
+ • MongoDB and Qdrant instances                                                 
+ • OpenAI API key                                                               
 
-## Running the code locally
+Local Execution                                                                 
 
-To run the code locally, first install the dependencies: `pip install -r requirements`. If you cannot
-create a [Google Cloud Storage (GCS)](https://cloud.google.com/storage) Bucket then download the data using from 
-[here](https://www.kaggle.com/rohitganji13/film-genre-classification-using-nlp). We just need the
-`train_data.txt` file for our purpose. Also, note that without a GCS Bucket, one cannot
-run the pipeline on Cloud Dataflow which is the main objective of this repository.
+ 1 Install dependencies: pip install -r requirements.txt                        
+ 2 Prepare your CSV input file (default expects columns compatible with the     
+   schema)                                                                      
+ 3 Run the pipeline: python main.py -r DirectRunner                             
 
-After downloading the dataset, make changes to the respective paths and command-line
-arguments that use GCS in `main.py`.
+Cloud Dataflow Execution                                                        
 
-Then execute `python main.py -r DirectRunner`.
+ 1 Set up a GCS bucket and upload your input CSV                                
+ 2 Configure your MongoDB and Qdrant instances                                  
+ 3 Run the pipeline:                                                            
 
-## Running the code on Cloud Dataflow
+                                                                                
+    --project your-gcp-project \                                                
+    --gcs-bucket your-bucket-name \                                             
+    --runner DataflowRunner \                                                   
+    --input-source gs://your-bucket/path/to/input.csv \                         
+    --qdrant-api-url your-qdrant-url \                                          
+    --qdrant-api-key your-qdrant-key \                                          
+    --openai-api-key your-openai-key \                                          
+    --mongo-uri your-mongo-uri                                                  
+                                                                                
 
-1. Create a GCS Bucket and note its name. 
-2. Then create a folder called `data` inside the Bucket.
-3. Copy over the `train_data.txt` file to the `data` folder: `gsutil cp train_data.txt gs://<BUCKET-NAME>/data`.
-4. Then run the following from the terminal:
 
-    ```shell
-    python main.py \
-        --project <GCP-Project> \
-        --gcs-bucket <BUCKET-NAME>
-        --runner DataflowRunner
-    ```
+Development Progress                                                            
 
-For more details please refer to our blog post: [Improving Dataflow Pipelines for Text Data Processing](https://www.carted.com/blog/improving-dataflow-pipelines-for-text-data-processing/).
+Current features:                                                               
+
+ • Complete Beam pipeline implementation                                        
+ • Batch processing with fault tolerance                                        
+ • Integration with MongoDB and Qdrant                                          
+ • State management for pipeline resumption                                     
+ • Configurable through command-line arguments                                  
+
+
+What This Repository Doesn't Yet Solve                                          
+
+ • Real-time/streaming processing (currently batch-only)                        
+ • Automatic schema inference from arbitrary CSV files                          
+ • Multi-language text processing                                               
+ • Advanced error handling for API failures                                     
+
+
+Contributing                                                                    
+
+Contributions are welcome! Please:                                              
+
+ 1 Fork the repository                                                          
+ 2 Create a feature branch                                                      
+ 3 Submit a pull request with tests                                             
+
+
+License                                                                         
+
+This project is licensed under the Apache License 2.0 - see the LICENSE file for
+details.                                                                        
+
